@@ -373,6 +373,10 @@ const en: LocaleType = {
       SubTitle:
         "A larger value decreasing the likelihood to repeat the same line",
     },
+    Update: {
+      FoundUpdate: (version: string) => `New version ${version} available!`,
+      IsLatest: "You are on the latest version.",
+    },
   },
   Store: {
     DefaultTopic: "New Conversation",
