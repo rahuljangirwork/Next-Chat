@@ -101,15 +101,7 @@ export const Google = {
   ChatPath: (modelName: string) => `v1beta/models/${modelName}:generateContent`,
 };
 
-export const DEFAULT_INPUT_TEMPLATE = `{{input}}`; // input / time / model / lang
-// export const DEFAULT_SYSTEM_TEMPLATE = `
-// You are ChatGPT, a large language model trained by {{ServiceProvider}}.
-// Knowledge cutoff: {{cutoff}}
-// Current model: {{model}}
-// Current time: {{time}}
-// Latex inline: $x^2$
-// Latex block: $$e=mc^2$$
-// `;
+export const DEFAULT_INPUT_TEMPLATE = `{{input}}`;
 export const DEFAULT_SYSTEM_TEMPLATE = `
 You are ChatGPT, a large language model trained by {{ServiceProvider}}.
 Knowledge cutoff: {{cutoff}}
@@ -120,64 +112,79 @@ Latex block: $$e=mc^2$$
 `;
 
 export const SUMMARIZE_MODEL = "gpt-3.5-turbo";
-export const GEMINI_SUMMARIZE_MODEL = "gemini-pro";
+export const GEMINI_SUMMARIZE_MODEL = "gemini-2.5-flash";
 
 export const KnowledgeCutOffDate: Record<string, string> = {
   default: "2021-09",
-  "gpt-4-turbo": "2023-12",
-  "gpt-4-turbo-2024-04-09": "2023-12",
-  "gpt-4-turbo-preview": "2023-12",
-  "gpt-4o": "2023-10",
-  "gpt-4o-2024-05-13": "2023-10",
-  "gpt-4-vision-preview": "2023-04",
-  // After improvements,
-  // it's now easier to add "KnowledgeCutOffDate" instead of stupid hardcoding it, as was done previously.
-  "gemini-pro": "2023-12",
-  "gemini-pro-vision": "2023-12",
+  // Google Gemini models
+  "gemini-2.5-pro": "2025-01",
+  "gemini-2.5-flash": "2025-01",
+  "gemini-2.5-flash-lite": "2025-01",
+  "gemini-2.0-flash": "2024-08",
+  "gemini-2.0-flash-lite": "2024-08",
+  // Commented out deprecated/other providers
+  // "gpt-4-turbo": "2023-12",
+  // "gpt-4-turbo-2024-04-09": "2023-12",
+  // "gpt-4-turbo-preview": "2023-12",
+  // "gpt-4o": "2023-10",
+  // "gpt-4o-2024-05-13": "2023-10",
+  // "gpt-4-vision-preview": "2023-04",
 };
 
-const openaiModels = [
-  "gpt-3.5-turbo",
-  "gpt-3.5-turbo-1106",
-  "gpt-3.5-turbo-0125",
-  "gpt-4",
-  "gpt-4-0613",
-  "gpt-4-32k",
-  "gpt-4-32k-0613",
-  "gpt-4-turbo",
-  "gpt-4-turbo-preview",
-  "gpt-4o",
-  "gpt-4o-2024-05-13",
-  "gpt-4-vision-preview",
-  "gpt-4-turbo-2024-04-09",
-];
+// Commented out OpenAI models
+// const openaiModels = [
+//   "gpt-3.5-turbo",
+//   "gpt-3.5-turbo-1106",
+//   "gpt-3.5-turbo-0125",
+//   "gpt-4",
+//   "gpt-4-0613",
+//   "gpt-4-32k",
+//   "gpt-4-32k-0613",
+//   "gpt-4-turbo",
+//   "gpt-4-turbo-preview",
+//   "gpt-4o",
+//   "gpt-4o-2024-05-13",
+//   "gpt-4-vision-preview",
+//   "gpt-4-turbo-2024-04-09",
+// ];
 
+// Updated Google models list (October 2025)
 const googleModels = [
-  "gemini-1.0-pro",
-  "gemini-1.5-pro-latest",
-  "gemini-1.5-flash-latest",
-  "gemini-pro-vision",
+  // Gemini 2.5 family (most advanced - current generation)
+  "gemini-2.5-pro",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  // Gemini 2.0 family (previous generation - still supported)
+  "gemini-2.0-flash",
+  "gemini-2.0-flash-lite",
+  // Note: Gemini 1.5 models were deprecated on September 29, 2025
+  // "gemini-1.5-pro-latest" - DEPRECATED
+  // "gemini-1.5-flash-latest" - DEPRECATED
+  // "gemini-1.0-pro" - DEPRECATED
+  // "gemini-pro-vision" - DEPRECATED
 ];
 
-const anthropicModels = [
-  "claude-instant-1.2",
-  "claude-2.0",
-  "claude-2.1",
-  "claude-3-sonnet-20240229",
-  "claude-3-opus-20240229",
-  "claude-3-haiku-20240307",
-];
+// Commented out Anthropic models
+// const anthropicModels = [
+//   "claude-instant-1.2",
+//   "claude-2.0",
+//   "claude-2.1",
+//   "claude-3-sonnet-20240229",
+//   "claude-3-opus-20240229",
+//   "claude-3-haiku-20240307",
+// ];
 
 export const DEFAULT_MODELS = [
-  ...openaiModels.map((name) => ({
-    name,
-    available: true,
-    provider: {
-      id: "openai",
-      providerName: "OpenAI",
-      providerType: "openai",
-    },
-  })),
+  // Commented out OpenAI models
+  // ...openaiModels.map((name) => ({
+  //   name,
+  //   available: true,
+  //   provider: {
+  //     id: "openai",
+  //     providerName: "OpenAI",
+  //     providerType: "openai",
+  //   },
+  // })),
   ...googleModels.map((name) => ({
     name,
     available: true,
@@ -187,21 +194,21 @@ export const DEFAULT_MODELS = [
       providerType: "google",
     },
   })),
-  ...anthropicModels.map((name) => ({
-    name,
-    available: true,
-    provider: {
-      id: "anthropic",
-      providerName: "Anthropic",
-      providerType: "anthropic",
-    },
-  })),
+  // Commented out Anthropic models
+  // ...anthropicModels.map((name) => ({
+  //   name,
+  //   available: true,
+  //   provider: {
+  //     id: "anthropic",
+  //     providerName: "Anthropic",
+  //     providerType: "anthropic",
+  //   },
+  // })),
 ] as const;
 
 export const CHAT_PAGE_SIZE = 15;
 export const MAX_RENDER_MSG_COUNT = 45;
 
-// some famous webdav endpoints
 export const internalAllowedWebDavEndpoints = [
   "https://dav.jianguoyun.com/dav/",
   "https://dav.dropdav.com/",

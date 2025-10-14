@@ -164,14 +164,7 @@ const sk: PartialLocaleType = {
       SubTitle: "Najnovšia správa bude vyplnená do tejto šablóny",
     },
 
-    Update: {
-      Version: (x: string) => `Verzia: ${x}`,
-      IsLatest: "Najnovšia verzia",
-      CheckUpdate: "Skontrolovať aktualizácie",
-      IsChecking: "Kontrola aktualizácií...",
-      FoundUpdate: (x: string) => `Nájdená nová verzia: ${x}`,
-      GoToUpdate: "Aktualizovať",
-    },
+    
     SendKey: "Odoslať kľúč",
     Theme: "Motív",
     TightBorder: "Tesný okraj",
