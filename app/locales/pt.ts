@@ -162,14 +162,7 @@ const pt: PartialLocaleType = {
       SubTitle: "A mensagem mais recente será preenchida neste modelo",
     },
 
-    Update: {
-      Version: (x: string) => `Versão: ${x}`,
-      IsLatest: "Última versão",
-      CheckUpdate: "Verificar Atualização",
-      IsChecking: "Verificando atualização...",
-      FoundUpdate: (x: string) => `Nova versão encontrada: ${x}`,
-      GoToUpdate: "Atualizar",
-    },
+    
     SendKey: "Tecla de Envio",
     Theme: "Tema",
     TightBorder: "Borda Ajustada",
