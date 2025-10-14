@@ -367,6 +367,10 @@ const cn = {
       Title: "频率惩罚度 (frequency_penalty)",
       SubTitle: "值越大，越有可能降低重复字词",
     },
+    Update: {
+      FoundUpdate: (version: string) => `发现新版本 ${version}！`,
+      IsLatest: "您已是最新版本。",
+    },
   },
   Store: {
     DefaultTopic: "新的聊天",
